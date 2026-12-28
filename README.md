@@ -1,22 +1,22 @@
 # MetaCare Ember
 
-**The small, open model behind MetaCare Ember, a free visit scribe that runs in a phone's browser, so what is said in
-the exam room never leaves the phone.**
+**A small, open model for MetaCare Ember, a free visit scribe for clinicians that runs in the browser, with speech to
+text and the visit's facts worked out on the device.**
 
 [![CI](https://github.com/metacareforyou/metacare-ember/actions/workflows/ci.yml/badge.svg)](https://github.com/metacareforyou/metacare-ember/actions/workflows/ci.yml)
 [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
 
-MetaCare Ember records a visit on [Metacare.ai](https://metacare.ai), turns the speech into text on the device, and
-drafts the notes, the structured records and the order suggestions for a clinician to review and sign. This repository
+MetaCare Ember is built to record a visit on [Metacare.ai](https://metacare.ai), turn the speech into text on the device, and
+draft the notes, the structured records and the orders that were said for a clinician to review and sign. It is in testing: real visits are not yet open to the public. This repository
 makes, trains, scores and exports the model that does one part of that: it reads the visit transcript and writes down
 the facts that were said (medicines and doses, results, problems, orders, advice, follow up) in fixed fields, each with
 the transcript lines it came from. Fixing misheard drug names, codes and FHIR are plain, tested code in the app.
 
-The model is IBM Granite 4.0 H 350M, fine tuned, and exported to 4 bit ONNX files that run with Transformers.js.
-English for now. Code under Apache 2.0; weights and evaluation results will be published openly with a model card.
+The model is IBM Granite 4.0 H 350M, fine tuned, and exported to ONNX files that run with Transformers.js.
+In the app, word lists and rules write the facts by default, and this model is an option being tested. English for now. Code under Apache 2.0; weights and evaluation results will be published openly with a model card.
 
-> Status, November 22, 2026: the first training run is under way. No trained weights are published yet and no
-> scores are final.
+> Status, December 28, 2026: the model is being tested. No trained weights are published yet and no scores are
+> final.
 
 ---
 
@@ -26,7 +26,7 @@ English for now. Code under Apache 2.0; weights and evaluation results will be p
 |---|---|
 | Visit generator, 16 visit types, every fact checked in the script | Built and tested; first run wrote 2,000 visits, 1,870 kept |
 | Synthetic speech and Whisper transcripts of each visit | Built; first run done for 1,870 visits |
-| Training pairs, LoRA fine tune, scoring by field | Built; first training run under way |
+| Training pairs, LoRA fine tune, scoring by field | Built; two model versions trained, neither published |
 | Test suite of six recorded visits, with right answers | Built; transcripts by four Whisper models included |
 | Export to q4 ONNX for the browser | Built and checked on the base model (see [Export](#export-to-the-browser)) |
 | Published weights | None yet |
